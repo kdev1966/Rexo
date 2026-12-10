@@ -16,7 +16,7 @@ Manifestes : shared/ia/modeles/*.yaml, plus ceux livrés avec embedkit (MobileSA
 Depth Anything V2 Small, OCR arabe). Fichiers dans le magasin partagé
 ~/.local/share/kdev-models/embedkit (KDEV_MODELS_DIR pour un autre dossier). Installer :
 
-    python -m shared.embedkit.cli --models-path shared/ia/modeles models pull \\
+    python -m embedkit.cli --models-path shared/ia/modeles models pull \\
         --allow-noncommercial <id> …
 
 Licences : embedkit refuse un modèle dont l'usage commercial n'est pas établi. Ceux de
@@ -32,8 +32,8 @@ from pathlib import Path
 os.environ.setdefault('EMBEDKIT_CACHE', str(
     Path(os.environ.get('KDEV_MODELS_DIR', '~/.local/share/kdev-models')).expanduser() / 'embedkit'))
 
-from shared.embedkit import licenses, store  # noqa: E402
-from shared.embedkit.registry import Registry  # noqa: E402
+from embedkit import licenses, store  # noqa: E402
+from embedkit.registry import Registry  # noqa: E402
 
 MANIFESTES = Path(__file__).resolve().parent / 'modeles'
 # Usage commercial non établi : poids entraînés sur des bases réservées à la recherche, ou

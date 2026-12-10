@@ -7,7 +7,11 @@ pensés pour un studio photo, qui tournent **entièrement en local**, **sous mac
 Windows**, avec le même résultat sur les deux : aucune photo ne quitte la machine.
 
 Chaque outil est une application indépendante dans `apps/`. Ce qui sert à plusieurs
-applications (pilote PhotoCraft, catalogue des modèles IA) est dans `shared/`.
+applications (pilote PhotoCraft, catalogue des modèles IA) est dans `shared/`. La couche d'IA locale,
+**embedkit**, a son propre dépôt ([kdev1966/embedkit](https://github.com/kdev1966/embedkit), ADR 0006),
+partagé avec Alrawi : registre de modèles, téléchargement épinglé et vérifié (SHA-256), audit des
+licences, ONNX, llama.cpp, détourage, effacement, profondeur. Chaque application l'installe à une
+version publiée, vérifiée par son SHA-256 (dernières lignes de son `requirements.txt`).
 
 ## Applications
 
@@ -22,8 +26,6 @@ applications (pilote PhotoCraft, catalogue des modèles IA) est dans `shared/`.
 ```
 apps/<application>/   une application : son code, ses tests, son interface
 shared/photocraft/    pilote de PhotoCraft (photocraft-cli serve)
-shared/embedkit/      couche d'IA locale (repris de Rexo Studio) : registre de modèles, téléchargement
-                      épinglé et vérifié (SHA-256), audit des licences, ONNX, détourage, effacement, profondeur
 shared/ia/            catalogue commun des modèles (manifestes, licences, sessions ONNX) et outils d'IA
                       communs : photo.py (agrandissement, visages restaurés, colorisation),
                       restauration.py (rayures, reconstitution LaMa, grain SCUNet) ; tuiles.py :
@@ -54,7 +56,7 @@ Les modèles ne sont **pas** dans le dépôt. embedkit les range une seule fois 
 `~/.local/share/kdev-models/embedkit` (sous Windows : `%USERPROFILE%\.local\share\kdev-models\embedkit` ;
 `KDEV_MODELS_DIR` pour un autre dossier), partagé par toutes les applications Rexo : un modèle
 servant à deux applications n'est stocké qu'une fois. Chaque modèle a un manifeste YAML
-(adresse, empreinte SHA-256, licence) : ceux livrés avec embedkit dans `shared/embedkit/models/`,
+(adresse, empreinte SHA-256, licence) : ceux livrés avec embedkit (dans son paquet),
 tous les autres dans le **catalogue commun** `shared/ia/modeles/`. Aucune application ne déclare
 ni ne charge de modèle elle-même : un outil d'image, avec ou sans IA, va dans `shared/` et sert à
 toutes. Un modèle dont l'usage commercial n'est pas établi est refusé par défaut, sauf s'il est

@@ -14,7 +14,7 @@ Remplace Apple Vision (rexo-segment) :
     analyser_visage(img)   les trois à la suite : visage principal (dict) et masque
 
 Modèles chargés par le catalogue commun du hub (shared/ia : manifestes, licences, sessions) :
-    python -m shared.embedkit.cli --models-path shared/ia/modeles models pull \\
+    python -m embedkit.cli --models-path shared/ia/modeles models pull \\
         --allow-noncommercial yunet-2023mar facemesh-v2 modnet
 (empreinte_visage() utilise sface-2021dec : données biométriques, voir l'ADR 0005.)
 (personnes() utilise aussi mobilesam, manifeste livré avec embedkit.)
@@ -251,7 +251,7 @@ def personnes(img):
 
 def _sam_visages(img, trouves):
     os.environ.setdefault('EMBEDKIT_OFFLINE', '1')        # jamais de réseau pendant un traitement
-    from shared.embedkit.tasks.segment import Segmenter
+    from embedkit.tasks.segment import Segmenter
     h, w = img.shape[:2]
     total = np.zeros((h, w), np.uint8)
     with Segmenter.load(model='mobilesam', registry=_ia.registre()) as seg:

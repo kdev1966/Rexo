@@ -26,12 +26,12 @@ class Catalogue(unittest.TestCase):
             self.assertIsNone(ia.manifeste(mid).license.commercial, mid)
 
     def test_licence_inconnue_refusee_sans_autorisation(self):
-        from shared.embedkit import licenses
+        from embedkit import licenses
         with self.assertRaises(licenses.LicenseError):
             licenses.check(ia.manifeste('gfpgan-1.4'), allow_noncommercial=False)
 
     def test_magasin_partage(self):
-        from shared.embedkit import store
+        from embedkit import store
         path = store.model_path(ia.manifeste('ddcolor'))
         self.assertTrue(str(path).startswith(os.environ['EMBEDKIT_CACHE']))
         self.assertEqual(path.name, 'ddcolor.onnx')

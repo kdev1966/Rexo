@@ -70,8 +70,8 @@ def effacer(image, zones):
     """Renvoie (image reconstituée, masque effacé 0/1, détails par zone [(n°, part, score)])."""
     zones = valider(zones)
     os.environ.setdefault('EMBEDKIT_OFFLINE', '1')        # jamais de réseau pendant un traitement
-    from shared.embedkit.tasks.inpaint import Inpainter
-    from shared.embedkit.tasks.segment import Segmenter
+    from embedkit.tasks.inpaint import Inpainter
+    from embedkit.tasks.segment import Segmenter
 
     h, w = image.shape[:2]
     total = np.zeros((h, w), np.uint8)
