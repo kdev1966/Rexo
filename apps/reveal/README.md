@@ -45,12 +45,12 @@ apps/reveal/.venv/bin/pip install --require-hashes --only-binary :all: -r apps/r
 
 # Modèles d'IA (environ 1,6 Go), dans le magasin partagé par les applications Rexo
 export EMBEDKIT_CACHE=~/.local/share/kdev-models/embedkit
-apps/reveal/.venv/bin/python -m shared.embedkit.cli --models-path shared/ia/modeles \
+apps/reveal/.venv/bin/python -m embedkit.cli --models-path shared/ia/modeles \
     models pull --allow-noncommercial gfpgan-1.4 ddcolor zhang-colorization real-esrgan-x2 mobilesam migan-512 \
     rayures-anciennes lama-512 scunet-512 ddcolor-tiny
-apps/reveal/.venv/bin/python -m shared.embedkit.cli --models-path shared/ia/modeles \
+apps/reveal/.venv/bin/python -m embedkit.cli --models-path shared/ia/modeles \
     models pull --allow-noncommercial yunet-2023mar modnet
-apps/reveal/.venv/bin/python -m shared.embedkit.cli --models-path shared/ia/modeles models verify
+apps/reveal/.venv/bin/python -m embedkit.cli --models-path shared/ia/modeles models verify
 ```
 
 ## Installation sous Windows
@@ -64,10 +64,10 @@ powershell -ExecutionPolicy Bypass -File shared\python\installer.ps1     # Pytho
 .outils\python\python.exe -m venv apps\reveal\.venv
 apps\reveal\.venv\Scripts\pip install --require-hashes --only-binary :all: -r apps\reveal\requirements.txt
 $env:EMBEDKIT_CACHE = "$env:USERPROFILE\.local\share\kdev-models\embedkit"
-apps\reveal\.venv\Scripts\python -m shared.embedkit.cli --models-path shared\ia\modeles `
+apps\reveal\.venv\Scripts\python -m embedkit.cli --models-path shared\ia\modeles `
     models pull --allow-noncommercial gfpgan-1.4 ddcolor zhang-colorization real-esrgan-x2 mobilesam migan-512 `
     rayures-anciennes lama-512 scunet-512 ddcolor-tiny
-apps\reveal\.venv\Scripts\python -m shared.embedkit.cli --models-path shared\ia\modeles `
+apps\reveal\.venv\Scripts\python -m embedkit.cli --models-path shared\ia\modeles `
     models pull --allow-noncommercial yunet-2023mar modnet
 powershell -ExecutionPolicy Bypass -File shared\lanceur\creer_raccourci.ps1 reveal
 ```
